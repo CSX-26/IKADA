@@ -1,0 +1,37 @@
+=== CLASSIFICATION REPORT ===
+              precision    recall  f1-score   support
+
+      Normal       1.00      0.90      0.95        93
+  Suspicious       0.80      1.00      0.89        36
+
+    accuracy                           0.93       129
+   macro avg       0.90      0.95      0.92       129
+weighted avg       0.94      0.93      0.93       129
+
+
+=== CONFUSION MATRIX (rows=actual, cols=predicted) ===
+            Normal  Suspicious
+Normal          84           9
+Suspicious       0          36
+
+=== DECISION TREE RULES ===
+|--- request_count <= 14.50
+|   |--- class: Normal
+|--- request_count >  14.50
+|   |--- rc4_ratio <= 0.98
+|   |   |--- request_count <= 25.50
+|   |   |   |--- failed_attempts <= 15.50
+|   |   |   |   |--- class: Suspicious
+|   |   |   |--- failed_attempts >  15.50
+|   |   |   |   |--- class: Suspicious
+|   |   |--- request_count >  25.50
+|   |   |   |--- class: Suspicious
+|   |--- rc4_ratio >  0.98
+|   |   |--- unique_services <= 13.50
+|   |   |   |--- request_count <= 20.50
+|   |   |   |   |--- class: Normal
+|   |   |   |--- request_count >  20.50
+|   |   |   |   |--- class: Normal
+|   |   |--- unique_services >  13.50
+|   |   |   |--- class: Suspicious
+
